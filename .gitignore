@@ -1,0 +1,23 @@
+# Built binaries
+/trawl
+/bin/
+
+# Local run artifacts (state file + daily Markdown digests)
+.trawl/
+out/
+
+# Local config overrides
+config.yaml
+!config.example.yaml
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+
+# MCP tool scratch dirs (playwright, etc.)
+.playwright-mcp/
+
+# Go test/coverage output
+*.test
+*.out
