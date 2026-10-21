@@ -14,10 +14,9 @@
   - Created `go.mod`, `cmd/trawl/main.go` (prints `trawl: ready`), `.gitignore`, `README.md`. First commit in place.
   - **Concepts learned:** Go module layout, `go mod init`, `cmd/<name>/main.go` convention, the `internal/` privacy rule (used later), static-binary builds.
 
-- [ ] **Step 1 — First HTTP fetch [T]**
-  - Fetch `https://boards-api.greenhouse.io/v1/boards/stripe/jobs`, print the raw body length.
-  - **New concept:** `net/http` GET, `defer resp.Body.Close()`, the `if err != nil` idiom, `io.ReadAll`.
-  - **Done when:** binary prints a non-zero byte count.
+- [x] **Step 1 — First HTTP fetch [T]**
+  - Fetched the Greenhouse Stripe board, printed body length (~287 KB).
+  - **Concepts learned:** `net/http` GET, the `(value, error)` return pattern, `if err != nil`, `defer resp.Body.Close()`, `log.Fatalf` vs returning errors, status-code checking, `io.ReadAll`, format verbs (`%s`, `%d`, `%v`).
 
 - [ ] **Step 2 — Parse JSON into structs [X]**
   - Define a `Job` struct with `json:"..."` tags (id, title, absolute_url, updated_at, location). Unmarshal into `struct{ Jobs []Job }`. Print the first 5 titles.
